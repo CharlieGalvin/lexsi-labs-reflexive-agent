@@ -3,7 +3,7 @@
 
 <img src="docs/img/logo-intro.png" alt="Reflexive Agents logo: a sad robot goes round the healing loop, gets a plaster and smiles" height="112">
 
-# Reflexive Agents
+# Reflexive Agents (ReAgent)
 
 *An AI agent that heals its own wrong actions: it detects how it went wrong, learns from a
 teacher's verified fix, and keeps the update only if it passes a gate.*
@@ -96,7 +96,7 @@ Hugging Face with an interactive demo.
 
 | | |
 |---|---|
-| **Title and claim** | **Reflexive Agents:** a detect → fix → retrain → gate loop that takes an open 32B agent from 14.5% to 60.0% of τ²-bench test tasks, close to GPT-4.1, with made-up calls down from 95% to 10% of conversations and about 15× fewer changes made without the customer's consent |
+| **Title and claim** | **Reflexive Agents (ReAgent):** a detect → fix → retrain → gate loop that takes an open 32B agent from 14.5% to 60.0% of τ²-bench test tasks, close to GPT-4.1, with made-up calls down from 95% to 10% of conversations and about 15× fewer changes made without the customer's consent |
 | **Track** | Track 3: Agentic Fine-tuning (AgentTune, AuditKIT) |
 | **Problem statements** (Track 3 numbering, in the order on the [tracks page](https://hackathon.lexsi.ai/tracks)) | **#8 Self-healing agents** (the main one): detect failing runs, classify why, generate corrective training examples, retrain, gate redeployment. Stage 2 measures where detection-led healing stalls (decision errors) and what fixed the bottleneck instead.<br>**#3 Agentic distillation:** GLM-5.3-Flash's verified trajectories distilled into Aya Expanse 32B, served in FP8 on one GPU.<br>**#1 Reliable tool calling:** tool-call validity 72.2% → 97.6%; we also tried RL on real tool-calling rollouts (GRPO), which didn't beat SFT.<br>**#2 Efficient trajectories:** loops 49% → 27% with success up; healing first raised steps per task (the agent now finishes tasks), then training longer cut them from 24.8 to 19.2 and halved redundant calls (16.2% → 7.2%).<br>**#9 Reward design and reward-hacking defences:** our GRPO rewards were gamed, and we report how; a hybrid LLM judge with rule-computed facts, scored against τ²-bench's answer key. |
 | **Headline** | Task success **14.5% → 51.5%** (healing) **→ 60.0%** (trained longer); conversations with a Tool or Arg hallucination **95% → 10%** (τ²-bench test) |
@@ -783,6 +783,9 @@ Alignment Hackathon and for AgentTune and AuditKIT, and to the authors of τ²-b
 
 ## Changelog
 
+<details>
+<summary>Show the changelog</summary>
+
 | Version | Submitted | Changes |
 |---|---|---|
 | 4 | Fri 27 Nov | Stage 2: the final model (60.0% on test), the detectors scored against an answer key, the guard, self-practice, FP8, consent and retention results, the threat model, every conversation on Hugging Face; abstract and results told as one story |
@@ -790,7 +793,12 @@ Alignment Hackathon and for AgentTune and AuditKIT, and to the authors of τ²-b
 | 2 | Sun 15 Nov, about 13:00 | Hallucination-first headline (95% → 10%) in the abstract, README and social preview; article upgraded (before/after example, limitations, citation, captions) with the Spot the hallucination demo; future-work plan |
 | 1 | Sat 14 Nov, 16:40 | First submission: code, healed model, dataset and article; headline on task success (14.5% → 51.5%) |
 
+</details>
+
 ## Feedback for Lexsi Labs
+
+<details>
+<summary>Show our feedback on the kits</summary>
 
 - **AgentTune:** `FailureDetector` sees only tool calls, so it misses text-only loops (repeated
   replies); our `reflexive.monitor` stands in for it. `lexsi_provenance.json` worked well as the
@@ -799,7 +807,12 @@ Alignment Hackathon and for AgentTune and AuditKIT, and to the authors of τ²-b
   `agent_loop_detection` counts near-identical replies (e.g. repeated goodbyes) as loops, so it
   couldn't tell arms A and B apart (125 and 126 of 200) where our classifier could (49% and 27%).
 
+</details>
+
 ## Appendix: prompts and judging rules
+
+<details>
+<summary>Show the prompts and judging rules</summary>
 
 **Agent prompts** ([`configs/prompts.yaml`](configs/prompts.yaml)). Arms A and B use τ²-bench's own
 agent prompt unchanged. Arm C adds this to its instructions:
@@ -833,6 +846,8 @@ Be careful not to hallucinate:
 | 3. Hallucination | Tool, Arg and Loop findings per conversation may rise by at most 10% |
 | 4. Domains | no domain loses 2 or more tasks, net |
 | Budget | at most 3 decisions on the same dev tasks |
+
+</details>
 
 ## Resources
 
