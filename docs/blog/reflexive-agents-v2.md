@@ -37,8 +37,8 @@ and AuditKIT).
   verified data for twice as long took it to **60.0%** (+9.9 points, 95% range +3.9 to +16.0), close
   to GPT-4.1's 61.5% on the same tasks.
 * **It's safer and cheaper too.** Changes made without the customer's yes fell from 0.152 to 0.010
-  per conversation, about 15× fewer. Served in FP8, it needs half the memory for its weights, with
-  the same score.
+  per conversation, about 15× fewer. Served in FP8, it needs half the memory for its weights, and
+  test success held (57.8% against 60.0%).
 
 ![Task success on the τ²-bench test, 100 tasks. Base Aya through the API 14.5%, with a careful prompt 13.0%, base Aya on our own GPU 11.5%, healed (v2) 50.1%, trained longer 60.0%, trained longer plus its own practice 58.9%. Training longer added 9.9 points over the healed model, 95% range +3.9 to +16.0. Base arms use 2 samples per task, the others 8.](img/test-success-arc.png)
 
@@ -79,7 +79,7 @@ badly; it changes the wrong record.
 
 We froze the splits early (train 142 tasks, dev 36, test 100), and test tasks never appear in
 any training data. Every model we tested was judged by a rule written down, with its date,
-before it ran. GLM-5.3-Flash, chosen from 12 candidate teachers, produced verified conversations
+before it ran, except the FP8 check, whose rule we recorded after the run and say so. GLM-5.3-Flash, chosen from 12 candidate teachers, produced verified conversations
 for 158 of 178 train and dev tasks, for **$11** in total.
 
 ## Part 1: healing what the agent makes up
@@ -306,7 +306,8 @@ as it did after healing.
   tasks it had trained on. Training longer did more than any new detector, and more than its own
   practice.
 * **Measure with enough runs, and decide the rule first.** One or two runs per task hid a swing of 7 tasks in 30.
-  Every result here was judged by a rule written down before it ran, including the ones that failed.
+  Every result here but the FP8 check was judged by a rule written down before it ran, including
+  the ones that failed.
 
 ### Limitations
 
