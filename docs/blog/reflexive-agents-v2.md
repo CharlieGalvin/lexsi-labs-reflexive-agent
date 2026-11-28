@@ -37,8 +37,8 @@ and AuditKIT).
   verified data for twice as long took it to **60.0%** (+9.9 points, 95% range +3.9 to +16.0), close
   to GPT-4.1's 61.5% on the same tasks.
 * **It's safer and cheaper too.** Changes made without the customer's yes fell from 0.152 to 0.010
-  per conversation, about 15× fewer. Served in FP8, it needs half the memory for its weights, with
-  the same score.
+  per conversation, about 15× fewer. Served in FP8, it needs half the memory for its weights, and
+  test success held (57.8% against 60.0%).
 
 ![Task success on the τ²-bench test, 100 tasks. Base Aya through the API 14.5%, with a careful prompt 13.0%, base Aya on our own GPU 11.5%, healed (v2) 50.1%, trained longer 60.0%, trained longer plus its own practice 58.9%. Training longer added 9.9 points over the healed model, 95% range +3.9 to +16.0. Base arms use 2 samples per task, the others 8.](img/test-success-arc.png)
 
