@@ -21,7 +21,7 @@ teacher's verified fix, and keeps the update only if it passes a gate.*
 [![Paper (PDF)](https://img.shields.io/badge/📄_Read-the_paper_%28PDF%29-b31b1b?style=flat-square)](paper/draft/main.pdf)
 [![15-second video](https://img.shields.io/badge/▶_Watch-the_15--second_film-2a8a78?style=flat-square)](https://huggingface.co/datasets/reagent-lexsi/reagent-stage2-artifacts/blob/main/video/reagent-15s-1080p.mp4)
 
-[Abstract](#abstract) • [Overview](#overview) • [Research questions](#research-questions-and-rules-set-in-advance) • [Results](#results) • [How it works](#how-it-works) • [Lexsi Labs kits](#lexsi-labs-kits-used) • [Data and metrics](#data-splits-and-metrics) • [Training setup](#training-setup) • [Experiments](#experiments) • [Ablations](#ablations) • [Get started](#get-started) • [Models and data](#models-and-data) • [Related work](#related-work) • [Threat model](#threat-model) • [Limitations](#limitations) • [Discussion](#discussion-and-implications) • [Future work](#with-more-credits-future-work) • [Appendix](#appendix-prompts-and-judging-rules) • [Declaration](#declaration-of-work-done-outside-the-hackathon)
+[Abstract](#abstract) • [Overview](#overview) • [Research questions](#research-questions-and-rules-set-in-advance) • [Results](#results) • [How it works](#how-it-works) • [Lexsi Labs kits](#lexsi-labs-kits-used) • [Data and metrics](#data-splits-and-metrics) • [Training setup](#training-setup) • [Experiments](#experiments) • [Ablations](#ablations) • [Get started](#get-started) • [Models and data](#models-and-data) • [Related work](#related-work) • [Threat model](#threat-model) • [Ethics](#ethics) • [Limitations](#limitations) • [Discussion](#discussion-and-implications) • [Future work](#with-more-credits-future-work) • [Appendix](#appendix-prompts-and-judging-rules) • [Declaration](#declaration-of-work-done-outside-the-hackathon)
 
 https://github.com/user-attachments/assets/b4488d97-5d6d-4718-8637-43c792a272cf
 
@@ -57,8 +57,10 @@ Alignment Hackathon (Track 3: Agentic Fine-tuning) on the Lexsi Labs stack.
 >   consent checker, a hybrid LLM judge), scored against an answer key, found failures but rarely
 >   the turn where they went wrong. The real bottleneck was under-training.
 > - **Safer and cheaper:** changes without the customer's yes fell from 0.152 to 0.010 per
->   conversation; no drop on general benchmarks; FP8 halves the weights' memory with the same score.
-> - **Why trust it:** frozen splits, every rule dated before the run it judged, every run reported
+>   conversation; no drop on general benchmarks; FP8 halves the weights' memory and test success held
+>   (57.8% against 60.0%, 95% −6.6 to +2.1).
+> - **Why trust it:** frozen splits, rules dated before the runs they judged (the one exception, the
+>   FP8 check, is labelled as recorded after its run), every run reported
 >   (the failures too), paired 95% intervals over 8 samples per task, and `just reproduce`.
 > - **Look at:** [Results](#results), [Threat model](#threat-model), the
 >   [model](https://huggingface.co/reagent-lexsi/sft-aya32b-v2-e4),
@@ -85,8 +87,9 @@ but rarely the turn where they went wrong, and healing where they pointed didn't
 bottleneck was elsewhere: the healed model hadn't finished learning its own training data. Trained
 twice as long on the same data, it solved 60.0% of test tasks (+9.9 points, 95% +3.9 to +16.0, 8
 samples per task), close to GPT-4.1's 61.5%. It made changes without the customer's consent about
-15× less often, lost nothing on general benchmarks, and served in FP8 it needs half the memory for
-the same score. Every rule was written down, dated, before the run it judged.
+15× less often, lost nothing on general benchmarks, and served in FP8 it needs half the memory while
+test success held (57.8% against 60.0%). Every rule but one was written down, dated, before the run
+it judged; the exception, the FP8 check, is labelled as recorded after its run.
 
 We release the code, every adapter with its provenance, every conversation, and an article on
 Hugging Face with an interactive demo.
@@ -95,7 +98,7 @@ Hugging Face with an interactive demo.
 |---|---|
 | **Title and claim** | **Reflexive Agents:** a detect → fix → retrain → gate loop that takes an open 32B agent from 14.5% to 60.0% of τ²-bench test tasks, close to GPT-4.1, with made-up calls down from 95% to 10% of conversations and about 15× fewer changes made without the customer's consent |
 | **Track** | Track 3: Agentic Fine-tuning (AgentTune, AuditKIT) |
-| **Problem statements** (Track 3 numbering, in the order on the [tracks page](https://hackathon.lexsi.ai/tracks)) | **#8 Self-healing agents** (the main one): detect failing runs, classify why, generate corrective training examples, retrain, gate redeployment. Stage 2 measures where detection-led healing stalls (decision errors) and what fixed the bottleneck instead.<br>**#3 Agentic distillation:** GLM-5.3-Flash's verified trajectories distilled into Aya Expanse 32B.<br>**#1 Reliable tool calling:** tool-call validity 72.2% → 97.6%; we also tried RL on real tool-calling rollouts (GRPO), which didn't beat SFT.<br>**#2 Efficient trajectories** (partly): loops 49% → 27% with success up, but steps per conversation rose (the agent now finishes tasks).<br>**#9 Reward design and reward-hacking defences:** our GRPO rewards were gamed, and we report how; a hybrid LLM judge with rule-computed facts, scored against τ²-bench's answer key. |
+| **Problem statements** (Track 3 numbering, in the order on the [tracks page](https://hackathon.lexsi.ai/tracks)) | **#8 Self-healing agents** (the main one): detect failing runs, classify why, generate corrective training examples, retrain, gate redeployment. Stage 2 measures where detection-led healing stalls (decision errors) and what fixed the bottleneck instead.<br>**#3 Agentic distillation:** GLM-5.3-Flash's verified trajectories distilled into Aya Expanse 32B, served in FP8 on one GPU.<br>**#1 Reliable tool calling:** tool-call validity 72.2% → 97.6%; we also tried RL on real tool-calling rollouts (GRPO), which didn't beat SFT.<br>**#2 Efficient trajectories:** loops 49% → 27% with success up; healing first raised steps per task (the agent now finishes tasks), then training longer cut them from 24.8 to 19.2 and halved redundant calls (16.2% → 7.2%).<br>**#9 Reward design and reward-hacking defences:** our GRPO rewards were gamed, and we report how; a hybrid LLM judge with rule-computed facts, scored against τ²-bench's answer key. |
 | **Headline** | Task success **14.5% → 51.5%** (healing) **→ 60.0%** (trained longer); conversations with a Tool or Arg hallucination **95% → 10%** (τ²-bench test) |
 | **Base model + method** | Aya Expanse 32B + QLoRA (rank 16) SFT on a stronger teacher's verified conversations, inside a detect → fix → retrain → gate loop; the final model trains the same data for 4 epochs instead of 2 |
 | **Team** | Katie Kitchen ([katiemarieek](https://huggingface.co/katiemarieek), [katiemarieek](https://github.com/katiemarieek)), Chiara Picardi ([cp89](https://huggingface.co/cp89), [chiara89](https://github.com/chiara89)), Charlie Galvin ([cg3849](https://huggingface.co/cg3849), [CharlieGalvin](https://github.com/CharlieGalvin)) |
@@ -245,7 +248,7 @@ per task**, paired task by task. Re-measured this way, the healed model scores 5
 
 > [!NOTE]
 > Every Stage 2 rule is in [`STAGE2.md`](docs/experiments/STAGE2.md), dated before the run it
-> judged, and every run is reported, the failed ideas too. Serving the base model ourselves gave the
+> judged (except the FP8 test's, recorded after the run and labelled so), and every run is reported, the failed ideas too. Serving the base model ourselves gave the
 > same result as Cohere's API within noise (11.5% against 14.5%, 95% −8.0 to +1.5). Every
 > conversation is on Hugging Face:
 > [reagent-tau2-conversations](https://huggingface.co/datasets/reagent-lexsi/reagent-tau2-conversations).
@@ -643,6 +646,26 @@ a healing loop that makes it worse while seeming to help. Full table: [`docs/THR
 **Not covered:** prompt injection through tool outputs, hostile customers, decisions the benchmark
 can't verify, and deployment controls such as human review of high-value changes.
 
+## Ethics
+
+ReAgent's agent changes customer records (cancellations, refunds, address and payment changes), and
+the loop retrains and adopts new versions through an automated gate, so a mistake is an action on
+someone's records and a faulty loop could deploy a worse agent unnoticed.
+
+- **Harms we saw in our own runs.** The GRPO arm H made 12 unrequested cancellations on airline dev
+  (4 reservations beyond the 3 asked for), issued an unrequested refund, and on retail cancelled an
+  order the customer wanted to modify. v2 made 0.152 changes per conversation without consent; the
+  final model still makes 0.010 and fails 40% of test tasks. The gate rejected arm H because its
+  success fell, not because of the cancellations: it judges success, and consent was measured on
+  test only.
+- **Safeguards here.** Everything ran in τ²-bench's simulation with synthetic customers; nothing was
+  deployed. Rules were dated, claims rest on the held-out test set, every adapter has provenance
+  and a pinned revision for rollback, and every conversation is public.
+- **Needed before real use.** Human approval for irreversible or high-value actions, a consent check
+  enforced in code, a gate that also blocks on safety metrics, least-privilege tools, staged
+  rollout with monitoring and rollback, and red-teaming for prompt injection and hostile customers.
+  The [threat model](#threat-model) and the paper's Ethics statement have the detail.
+
 ## Limitations
 
 - **One benchmark.** Every result is on τ²-bench, with 100 test tasks in three customer-service
@@ -661,8 +684,10 @@ can't verify, and deployment controls such as human review of high-value changes
   and it needs the teacher's conversations to be verified.
 - **The automated loop wasn't run on test.** Its promoted adapter reproduces Arm B's training on dev;
   the test result is Arm B's.
-- **Efficiency didn't improve on every measure.** Loops fell, but steps per conversation and AuditKIT's
-  redundant-call rate rose.
+- **Efficiency didn't improve on every measure.** Against the base model, loops fell but steps per
+  conversation and AuditKIT's redundant-call rate rose, because the healed agent keeps going until
+  the task is done. Training longer brought both back down (steps 24.8 → 19.2, redundant calls
+  16.2% → 7.2%), though steps per task are still above the base model's 11.3.
 - **Non-commercial.** The adapters inherit Aya Expanse 32B's CC BY-NC 4.0 licence.
 
 ## Discussion and implications
