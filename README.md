@@ -23,9 +23,9 @@ teacher's verified fix, and keeps the update only if it passes a gate.*
 
 [Abstract](#abstract) • [Overview](#overview) • [Research questions](#research-questions-and-rules-set-in-advance) • [Results](#results) • [How it works](#how-it-works) • [Lexsi Labs kits](#lexsi-labs-kits-used) • [Data and metrics](#data-splits-and-metrics) • [Training setup](#training-setup) • [Experiments](#experiments) • [Ablations](#ablations) • [Get started](#get-started) • [Models and data](#models-and-data) • [Related work](#related-work) • [Threat model](#threat-model) • [Limitations](#limitations) • [Discussion](#discussion-and-implications) • [Future work](#with-more-credits-future-work) • [Appendix](#appendix-prompts-and-judging-rules) • [Declaration](#declaration-of-work-done-outside-the-hackathon)
 
-<a href="https://huggingface.co/datasets/reagent-lexsi/reagent-stage2-artifacts/blob/main/video/reagent-15s-1080p.mp4"><img src="docs/blog/img/video-thumbnail.png" alt="Watch the 15-second film: task success 14.5% to 60%, 15 times fewer changes without consent" width="720"></a>
+https://github.com/user-attachments/assets/b4488d97-5d6d-4718-8637-43c792a272cf
 
-*▶ Watch the 15-second film (click to play)*
+*▶ The 15-second film: press play*
 
 ![The self-healing loop, animated: detect the failing turn, a teacher rewrites it, retrain on verified fixes, promote only if better](docs/blog/img/heal-loop.gif)
 
