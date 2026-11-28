@@ -144,15 +144,17 @@ class HealService:
             with (folder / "train.log").open("a") as log:
                 log.write(f"\n⛔ {type(e).__name__}: {e}\n")
         adapter = (folder / "adapter_config.json").exists()
-        self._status(
-            name,
-            status="done" if code == 0 and adapter else "failed",
-            exit_code=code,
-            adapter=name if code == 0 and adapter else None,
-            seconds=round(time.monotonic() - start, 1),
-        )
+        # Free the GPU before reporting the result, so a client that sees "done" never sees the
+        # service still busy with the same job (the lock keeps a new job out until both are done).
         with self.lock:
             self.busy = None
+            self._status(
+                name,
+                status="done" if code == 0 and adapter else "failed",
+                exit_code=code,
+                adapter=name if code == 0 and adapter else None,
+                seconds=round(time.monotonic() - start, 1),
+            )
 
     def _status(self, name: str, **fields: Any) -> None:
         path = self.root / name / "status.json"

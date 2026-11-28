@@ -82,6 +82,10 @@ golden *args:
 golden-publish *args:
     python scripts/data/publish_golden.py {{args}}
 
+# Every arm's saved conversations → one HF dataset (SEL-110): --dry-run first; --arms to send some
+conversations-publish *args:
+    python scripts/data/publish_conversations.py {{args}}
+
 # Build the hard subset from Arm A's train runs and golden v1 → data/golden/hard/ (SEL-7; no API calls)
 hard-subset *args:
     python scripts/data/build_hard_subset.py {{args}}
@@ -325,3 +329,39 @@ blog-figures:
 # Walk through the blog's experiments and reproduce each result from results/ (no GPU or keys): `just reproduce 3`, `--list`
 reproduce *args:
     python scripts/blog/reproduce.py {{args}}
+
+# Stage 2's headline comparisons, recomputed from the published conversations (downloads them; no GPU or keys)
+reproduce-stage2 *args:
+    python scripts/blog/reproduce_stage2.py {{args}}
+
+# How often the "no yes" rule (SEL-88) flags v2's train-task failures and passes
+intent-rates *args:
+    python scripts/labels/intent_rates.py {{args}}
+
+# The checker's rules on train conversations, with injected errors (the "mismatch" rule, Sat 21 Nov)
+rule-rates *args:
+    python scripts/labels/rule_rates.py {{args}}
+
+# Meta-healing v2 (STAGE2.md, Sat 21 Nov 22:01): learn | score | review | accept
+meta-heal-v2 *args:
+    python scripts/heal/meta_heal_v2.py {{args}}
+
+# Meta-healing (SEL-91): the checker proposes rules from failures it can't explain; split | propose | score | review | accept
+meta-heal *args:
+    python scripts/heal/meta_heal.py {{args}}
+
+# Score a detector against the truth (precision, recall, F1, FP rate) or two labellers (Cohen's kappa), SEL-85/98
+label-metrics +args:
+    python scripts/labels/label_metrics.py {{args}}
+
+# Retention benchmarks (SEL-84) on one model via AuditKIT's lm-eval engine, on the pod: `just retention-run base`, `--limit 5` to pilot
+retention-run label *args:
+    python scripts/retention/run.py {{label}} {{args}}
+
+# Did healing cost anything? Two models' retention runs, item by item, with paired 95% intervals (no GPU)
+retention-compare first second *args:
+    python scripts/retention/compare.py {{first}} {{second}} {{args}}
+
+# SEL-98: the frozen checker against τ²-bench verdicts on SFT v2 dev + validation (needs OPENAI_API_KEY)
+checker-vs-verdicts *args:
+    python scripts/labels/checker_vs_verdicts.py {{args}}
