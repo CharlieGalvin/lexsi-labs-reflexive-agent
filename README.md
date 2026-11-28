@@ -18,8 +18,14 @@ teacher's verified fix, and keeps the update only if it passes a gate.*
 [![Every conversation on HF](https://img.shields.io/badge/🤗_Every_conversation-reagent--tau2--conversations-ffcc4d?style=flat-square)](https://huggingface.co/datasets/reagent-lexsi/reagent-tau2-conversations)
 [![Blog post](https://img.shields.io/badge/🤗_Read-the_blog_post-ff6b35?style=flat-square)](https://huggingface.co/blog/cg3849/reflexive-agents-full-story)
 [![Play Spot the hallucination](https://img.shields.io/badge/🔎_Play-Spot_the_hallucination-7c5cd6?style=flat-square)](https://huggingface.co/spaces/reagent-lexsi/spot-the-hallucination)
+[![Paper (PDF)](https://img.shields.io/badge/📄_Read-the_paper_%28PDF%29-b31b1b?style=flat-square)](paper/draft/main.pdf)
+[![15-second video](https://img.shields.io/badge/▶_Watch-the_15--second_film-2a8a78?style=flat-square)](https://huggingface.co/datasets/reagent-lexsi/reagent-stage2-artifacts/blob/main/video/reagent-15s-1080p.mp4)
 
 [Abstract](#abstract) • [Overview](#overview) • [Research questions](#research-questions-and-rules-set-in-advance) • [Results](#results) • [How it works](#how-it-works) • [Lexsi Labs kits](#lexsi-labs-kits-used) • [Data and metrics](#data-splits-and-metrics) • [Training setup](#training-setup) • [Experiments](#experiments) • [Ablations](#ablations) • [Get started](#get-started) • [Models and data](#models-and-data) • [Related work](#related-work) • [Threat model](#threat-model) • [Limitations](#limitations) • [Discussion](#discussion-and-implications) • [Future work](#with-more-credits-future-work) • [Appendix](#appendix-prompts-and-judging-rules) • [Declaration](#declaration-of-work-done-outside-the-hackathon)
+
+https://github.com/user-attachments/assets/b4488d97-5d6d-4718-8637-43c792a272cf
+
+*▶ The 15-second film: press play*
 
 ![The self-healing loop, animated: detect the failing turn, a teacher rewrites it, retrain on verified fixes, promote only if better](docs/blog/img/heal-loop.gif)
 
@@ -547,8 +553,8 @@ serving with vLLM, scoring. The automated heal cycle is `scripts/heal/cycle.py` 
 
 | | Hugging Face | Licence |
 |---|---|---|
-| **Model collection** | [Reflexive Agents: models](https://huggingface.co/collections/reagent-lexsi/reflexive-agents-models): every adapter, the healed model first | |
-| **Data collection** | [Reflexive Agents: data and traces](https://huggingface.co/collections/reagent-lexsi/reflexive-agents-data-and-traces): the verified teacher conversations and the heal run's traces | |
+| **Model collection** | [Reflexive Agents: models](https://huggingface.co/collections/reagent-lexsi/reflexive-agents-models-6af88d04ced10d8fb203e659): every adapter, the healed model first | |
+| **Data collection** | [Reflexive Agents: data and traces](https://huggingface.co/collections/reagent-lexsi/reflexive-agents-data-and-traces-6af88d06120d5e7caecb104d): the verified teacher conversations and the heal run's traces | |
 | **Final model (S2E4)** | [reagent-lexsi/sft-aya32b-v2-e4](https://huggingface.co/reagent-lexsi/sft-aya32b-v2-e4): v2's data trained 4 epochs; serve it in FP8 with `QUANTIZATION=fp8` | CC BY-NC 4.0 (from Aya) |
 | **Healed model (Arm B)** | [reagent-lexsi/sft-aya32b-r16-v2](https://huggingface.co/reagent-lexsi/sft-aya32b-r16-v2), a LoRA adapter for Aya Expanse 32B | CC BY-NC 4.0 (from Aya) |
 | **Healed by the automated loop** | [reagent-lexsi/heal-trajectory-cycle-c1](https://huggingface.co/reagent-lexsi/heal-trajectory-cycle-c1): the adapter the loop trained and the gate promoted, with no one in the loop | CC BY-NC 4.0 |
