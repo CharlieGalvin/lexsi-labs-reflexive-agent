@@ -553,8 +553,8 @@ serving with vLLM, scoring. The automated heal cycle is `scripts/heal/cycle.py` 
 
 | | Hugging Face | Licence |
 |---|---|---|
-| **Model collection** | [Reflexive Agents: models](https://huggingface.co/collections/reagent-lexsi/reflexive-agents-models): every adapter, the healed model first | |
-| **Data collection** | [Reflexive Agents: data and traces](https://huggingface.co/collections/reagent-lexsi/reflexive-agents-data-and-traces): the verified teacher conversations and the heal run's traces | |
+| **Model collection** | [Reflexive Agents: models](https://huggingface.co/collections/reagent-lexsi/reflexive-agents-models-6af88d04ced10d8fb203e659): every adapter, the healed model first | |
+| **Data collection** | [Reflexive Agents: data and traces](https://huggingface.co/collections/reagent-lexsi/reflexive-agents-data-and-traces-6af88d06120d5e7caecb104d): the verified teacher conversations and the heal run's traces | |
 | **Final model (S2E4)** | [reagent-lexsi/sft-aya32b-v2-e4](https://huggingface.co/reagent-lexsi/sft-aya32b-v2-e4): v2's data trained 4 epochs; serve it in FP8 with `QUANTIZATION=fp8` | CC BY-NC 4.0 (from Aya) |
 | **Healed model (Arm B)** | [reagent-lexsi/sft-aya32b-r16-v2](https://huggingface.co/reagent-lexsi/sft-aya32b-r16-v2), a LoRA adapter for Aya Expanse 32B | CC BY-NC 4.0 (from Aya) |
 | **Healed by the automated loop** | [reagent-lexsi/heal-trajectory-cycle-c1](https://huggingface.co/reagent-lexsi/heal-trajectory-cycle-c1): the adapter the loop trained and the gate promoted, with no one in the loop | CC BY-NC 4.0 |
