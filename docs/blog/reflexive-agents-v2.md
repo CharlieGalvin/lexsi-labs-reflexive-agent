@@ -79,7 +79,7 @@ badly; it changes the wrong record.
 
 We froze the splits early (train 142 tasks, dev 36, test 100), and test tasks never appear in
 any training data. Every model we tested was judged by a rule written down, with its date,
-before it ran. GLM-5.3-Flash, chosen from 12 candidate teachers, produced verified conversations
+before it ran, except the FP8 check, whose rule we recorded after the run and say so. GLM-5.3-Flash, chosen from 12 candidate teachers, produced verified conversations
 for 158 of 178 train and dev tasks, for **$11** in total.
 
 ## Part 1: healing what the agent makes up
@@ -306,7 +306,8 @@ as it did after healing.
   tasks it had trained on. Training longer did more than any new detector, and more than its own
   practice.
 * **Measure with enough runs, and decide the rule first.** One or two runs per task hid a swing of 7 tasks in 30.
-  Every result here was judged by a rule written down before it ran, including the ones that failed.
+  Every result here but the FP8 check was judged by a rule written down before it ran, including
+  the ones that failed.
 
 ### Limitations
 
