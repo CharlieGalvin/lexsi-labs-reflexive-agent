@@ -11,6 +11,10 @@ authors:
 
 *12 min read · This is the full story. The [first post](https://huggingface.co/blog/cg3849/reflexive-agents) covered the first half.*
 
+<video controls playsinline width="100%" poster="https://huggingface.co/datasets/reagent-lexsi/reagent-stage2-artifacts/resolve/main/video/video-thumbnail.png" src="https://huggingface.co/datasets/reagent-lexsi/reagent-stage2-artifacts/resolve/main/video/reagent-15s-1080p.mp4"></video>
+
+*The 15-second version. 📄 Prefer the full detail? [Read the paper (PDF)](https://huggingface.co/datasets/reagent-lexsi/reagent-stage2-artifacts/blob/main/paper/reagent-paper.pdf).*
+
 Agents are increasingly trusted with write access: cancelling orders, changing flights, editing
 accounts. When they go wrong, the result isn't a wrong sentence but a wrong action, and a wrong
 action changes a real record. Telling the agent to be careful doesn't stop it.

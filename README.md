@@ -18,8 +18,14 @@ teacher's verified fix, and keeps the update only if it passes a gate.*
 [![Every conversation on HF](https://img.shields.io/badge/🤗_Every_conversation-reagent--tau2--conversations-ffcc4d?style=flat-square)](https://huggingface.co/datasets/reagent-lexsi/reagent-tau2-conversations)
 [![Blog post](https://img.shields.io/badge/🤗_Read-the_blog_post-ff6b35?style=flat-square)](https://huggingface.co/blog/cg3849/reflexive-agents-full-story)
 [![Play Spot the hallucination](https://img.shields.io/badge/🔎_Play-Spot_the_hallucination-7c5cd6?style=flat-square)](https://huggingface.co/spaces/reagent-lexsi/spot-the-hallucination)
+[![Paper (PDF)](https://img.shields.io/badge/📄_Read-the_paper_%28PDF%29-b31b1b?style=flat-square)](paper/draft/main.pdf)
+[![15-second video](https://img.shields.io/badge/▶_Watch-the_15--second_film-2a8a78?style=flat-square)](https://huggingface.co/datasets/reagent-lexsi/reagent-stage2-artifacts/blob/main/video/reagent-15s-1080p.mp4)
 
 [Abstract](#abstract) • [Overview](#overview) • [Research questions](#research-questions-and-rules-set-in-advance) • [Results](#results) • [How it works](#how-it-works) • [Lexsi Labs kits](#lexsi-labs-kits-used) • [Data and metrics](#data-splits-and-metrics) • [Training setup](#training-setup) • [Experiments](#experiments) • [Ablations](#ablations) • [Get started](#get-started) • [Models and data](#models-and-data) • [Related work](#related-work) • [Threat model](#threat-model) • [Limitations](#limitations) • [Discussion](#discussion-and-implications) • [Future work](#with-more-credits-future-work) • [Appendix](#appendix-prompts-and-judging-rules) • [Declaration](#declaration-of-work-done-outside-the-hackathon)
+
+<a href="https://huggingface.co/datasets/reagent-lexsi/reagent-stage2-artifacts/blob/main/video/reagent-15s-1080p.mp4"><img src="docs/blog/img/video-thumbnail.png" alt="Watch the 15-second film: task success 14.5% to 60%, 15 times fewer changes without consent" width="720"></a>
+
+*▶ Watch the 15-second film (click to play)*
 
 ![The self-healing loop, animated: detect the failing turn, a teacher rewrites it, retrain on verified fixes, promote only if better](docs/blog/img/heal-loop.gif)
 
