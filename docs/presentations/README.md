@@ -1,7 +1,8 @@
 # Presentations
 
 **[ReAgent_team_demo.pptx](ReAgent_team_demo.pptx)**: a 16-slide, 20-minute walkthrough of ReAgent for a
-technical audience, with speaker notes on every slide.
+technical audience, with speaker notes on every slide. The same notes, as a script you can
+read or print, are in [SPEAKER_NOTES.md](SPEAKER_NOTES.md).
 
 1. Title
 2. The problem: 14.5% task success; 95% of conversations hallucinate; a careful prompt doesn't help
